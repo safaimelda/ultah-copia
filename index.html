@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#cf7197">
+  <meta name="description" content="A small birthday surprise, made with love.">
+  <title>A Little Surprise — Happy Birthday</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/fonts-local.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Reusable jewel illustrations -->
+  <svg class="svg-sprite" aria-hidden="true">
+    <defs>
+      <clipPath id="clipHeart"><path d="M50 93C38 83 4 59 4 31 4 14 17 4 32 4c9 0 15 5 18 12 3-7 9-12 18-12 15 0 28 10 28 27 0 28-34 52-46 62Z"/></clipPath>
+      <clipPath id="clipStar"><path d="M50 4 63 35 97 37 71 59 79 94 50 74 21 94 29 59 3 37 37 35Z"/></clipPath>
+      <clipPath id="clipOval"><ellipse cx="50" cy="50" rx="31" ry="46"/></clipPath>
+      <clipPath id="clipDrop"><path d="M50 3c10 17 36 43 36 64 0 17-16 30-36 30S14 84 14 67c0-21 26-47 36-64Z"/></clipPath>
+      <clipPath id="clipDiamond"><path d="M25 9h50l23 29-48 58L2 38Z"/></clipPath>
+      <clipPath id="clipSquare"><path d="M19 5h62l14 14v62l-14 14H19L5 81V19Z"/></clipPath>
+      <clipPath id="clipRound"><circle cx="50" cy="50" r="45"/></clipPath>
+
+      <!-- Faceted heart crystal -->
+      <symbol id="jewel-heart" viewBox="0 0 100 100">
+        <path d="M50 93C38 83 4 59 4 31 4 14 17 4 32 4c9 0 15 5 18 12 3-7 9-12 18-12 15 0 28 10 28 27 0 28-34 52-46 62Z" fill="currentColor"/>
+        <g clip-path="url(#clipHeart)">
+          <path d="M50 94 28 51h44Z" fill="#fff" opacity=".27"/>
+          <path d="M50 94 50 51 96 30c0 28-34 53-46 64Z" fill="#3b0022" opacity=".25"/>
+          <path d="M50 94 4 30l24 21Z" fill="#3b0022" opacity=".1"/>
+          <path d="M4 30 50 51 28 51Z" fill="#fff" opacity=".15"/>
+          <path d="M4 31C4 14 17 4 32 4c9 0 15 5 18 12L28 51Z" fill="#fff" opacity=".3"/>
+          <path d="M50 16c3-7 9-12 18-12 15 0 28 10 28 27L72 51Z" fill="#3b0022" opacity=".16"/>
+          <path d="M28 51 50 16l22 35Z" fill="#fff" opacity=".2"/>
+          <path d="M50 55 72 51 50 94Z" fill="#fff" opacity=".12"/>
+        </g>
+        <g fill="none" stroke-linecap="round">
+          <path d="M50 90 29 52M50 90 71 52" stroke="#3b0022" stroke-opacity=".22" stroke-width="1.4"/>
+          <path d="M8 32c0-9 5-16 12-21" stroke="#fff" stroke-opacity=".9" stroke-width="2.8"/>
+          <path d="M60 11c8-3 19 1 25 9" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+        </g>
+        <path d="M36 34c1.6 8 4.6 11 12.6 12.6C40.6 48.2 37.6 51.2 36 59.2c-1.6-8-4.6-11-12.6-12.6C31.4 45 34.4 42 36 34Z" fill="#fff" opacity=".95"/>
+        <path d="M64 62c.9 4.5 2.6 6.2 7.1 7.1-4.5.9-6.2 2.6-7.1 7.1-.9-4.5-2.6-6.2-7.1-7.1 4.5-.9 6.2-2.6 7.1-7.1Z" fill="#fff" opacity=".65"/>
+      </symbol>
+
+      <!-- Faceted five-point star crystal -->
+      <symbol id="jewel-star" viewBox="0 0 100 100">
+        <path d="M50 4 63 35 97 37 71 59 79 94 50 74 21 94 29 59 3 37 37 35Z" fill="currentColor"/>
+        <g clip-path="url(#clipStar)">
+          <path d="M50 4 37 35 50 53Z" fill="#fff" opacity=".34"/>
+          <path d="M50 4 63 35 50 53Z" fill="#3b0022" opacity=".12"/>
+          <path d="M97 37 63 35 50 53Z" fill="#fff" opacity=".18"/>
+          <path d="M97 37 71 59 50 53Z" fill="#3b0022" opacity=".24"/>
+          <path d="M79 94 71 59 50 53Z" fill="#fff" opacity=".14"/>
+          <path d="M79 94 50 74 50 53Z" fill="#3b0022" opacity=".3"/>
+          <path d="M50 74 21 94 50 53Z" fill="#fff" opacity=".2"/>
+          <path d="M21 94 29 59 50 53Z" fill="#3b0022" opacity=".1"/>
+          <path d="M3 37 29 59 50 53Z" fill="#fff" opacity=".16"/>
+          <path d="M3 37 37 35 50 53Z" fill="#3b0022" opacity=".1"/>
+          <path d="M50 43 64 50 57 64 43 64 36 50Z" fill="#fff" opacity=".22"/>
+        </g>
+        <g fill="none" stroke-linejoin="round">
+          <path d="M50 43 64 50 57 64 43 64 36 50Z" stroke="#fff" stroke-opacity=".6" stroke-width="1.3"/>
+          <path d="M50 43V4M64 50l33-13M57 64l22 30M43 64 21 94M36 50 3 37" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>
+          <path d="M50 43V74M64 50l7 44M36 50l-7 44" stroke="#3b0022" stroke-opacity=".2" stroke-width="1.2"/>
+          <path d="M9 36.7 26 35.8" stroke="#fff" stroke-opacity=".85" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M48.5 10 42.5 26" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <path d="M39 31c1.3 6.6 3.8 9.1 10.4 10.4C42.8 42.7 40.3 45.2 39 51.8c-1.3-6.6-3.8-9.1-10.4-10.4C35.2 40.1 37.7 37.6 39 31Z" fill="#fff" opacity=".95"/>
+      </symbol>
+
+      <!-- Six-petal flower crystal -->
+      <symbol id="jewel-flower" viewBox="0 0 100 100">
+        <g>
+          <path d="M50 48C34 43 28 20 50 4 72 20 66 43 50 48Z" fill="currentColor"/>
+          <path d="M50 48C34 43 28 20 50 4Z" fill="#fff" opacity=".3"/>
+          <path d="M50 48 50 4C72 20 66 43 50 48Z" fill="#3b0022" opacity=".18"/>
+          <path d="M50 9V44" stroke="#fff" stroke-opacity=".42" stroke-width="1.2" fill="none"/>
+          <path d="M38 22c2.6 5.5 5.8 9.6 9 13" stroke="#fff" stroke-opacity=".82" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        </g>
+        <g transform="rotate(60 50 50)">
+          <path d="M50 48C34 43 28 20 50 4 72 20 66 43 50 48Z" fill="currentColor"/>
+          <path d="M50 48C34 43 28 20 50 4Z" fill="#fff" opacity=".24"/>
+          <path d="M50 48 50 4C72 20 66 43 50 48Z" fill="#3b0022" opacity=".2"/>
+          <path d="M50 9V44" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" fill="none"/>
+        </g>
+        <g transform="rotate(120 50 50)">
+          <path d="M50 48C34 43 28 20 50 4 72 20 66 43 50 48Z" fill="currentColor"/>
+          <path d="M50 48C34 43 28 20 50 4Z" fill="#fff" opacity=".3"/>
+          <path d="M50 48 50 4C72 20 66 43 50 48Z" fill="#3b0022" opacity=".16"/>
+          <path d="M50 9V44" stroke="#fff" stroke-opacity=".42" stroke-width="1.2" fill="none"/>
+        </g>
+        <g transform="rotate(180 50 50)">
+          <path d="M50 48C34 43 28 20 50 4 72 20 66 43 50 48Z" fill="currentColor"/>
+          <path d="M50 48C34 43 28 20 50 4Z" fill="#fff" opacity=".22"/>
+          <path d="M50 48 50 4C72 20 66 43 50 48Z" fill="#3b0022" opacity=".24"/>
+          <path d="M50 9V44" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" fill="none"/>
+        </g>
+        <g transform="rotate(240 50 50)">
+          <path d="M50 48C34 43 28 20 50 4 72 20 66 43 50 48Z" fill="currentColor"/>
+          <path d="M50 48C34 43 28 20 50 4Z" fill="#fff" opacity=".28"/>
+          <path d="M50 48 50 4C72 20 66 43 50 48Z" fill="#3b0022" opacity=".16"/>
+          <path d="M50 9V44" stroke="#fff" stroke-opacity=".4" stroke-width="1.2" fill="none"/>
+        </g>
+        <g transform="rotate(300 50 50)">
+          <path d="M50 48C34 43 28 20 50 4 72 20 66 43 50 48Z" fill="currentColor"/>
+          <path d="M50 48C34 43 28 20 50 4Z" fill="#fff" opacity=".26"/>
+          <path d="M50 48 50 4C72 20 66 43 50 48Z" fill="#3b0022" opacity=".2"/>
+          <path d="M50 9V44" stroke="#fff" stroke-opacity=".38" stroke-width="1.2" fill="none"/>
+        </g>
+        <circle cx="50" cy="50" r="16" fill="#3b0022" opacity=".26"/>
+        <circle cx="50" cy="50" r="14.5" fill="currentColor"/>
+        <circle cx="50" cy="50" r="14.5" fill="#fff" opacity=".28"/>
+        <circle cx="50" cy="50" r="12.8" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.4"/>
+        <path d="M50 38 60 44 60 56 50 62 40 56 40 44Z" fill="#fff" opacity=".24"/>
+        <path d="M50 44 56 47 56 53 50 56 44 53 44 47Z" fill="#fff" opacity=".5"/>
+        <circle cx="46" cy="45" r="3" fill="#fff" opacity=".9"/>
+      </symbol>
+
+      <!-- Oval / navette crystal -->
+      <symbol id="jewel-oval" viewBox="0 0 100 100">
+        <ellipse cx="50" cy="50" rx="31" ry="46" fill="currentColor"/>
+        <g clip-path="url(#clipOval)">
+          <path d="M0 0h50v100H0Z" fill="#fff" opacity=".16"/>
+          <path d="M50 0h50v100H50Z" fill="#3b0022" opacity=".17"/>
+          <path d="M50 4 20 50 50 96Z" fill="#fff" opacity=".15"/>
+          <path d="M50 4 80 50 50 96Z" fill="#3b0022" opacity=".12"/>
+          <ellipse cx="50" cy="46" rx="15" ry="25" fill="#fff" opacity=".22"/>
+          <path d="M50 96 20 50h60Z" fill="#3b0022" opacity=".14"/>
+          <path d="M50 5 30 30 50 46 70 30Z" fill="#fff" opacity=".2"/>
+        </g>
+        <g fill="none" stroke-linejoin="round">
+          <ellipse cx="50" cy="46" rx="15" ry="25" stroke="#fff" stroke-opacity=".55" stroke-width="1.3"/>
+          <path d="M50 46 31 18M50 46l19-28M50 46 22 72M50 46l28 26M50 46v48" stroke="#fff" stroke-opacity=".26" stroke-width="1.1"/>
+          <path d="M50 46 78 24M50 46 28 70" stroke="#3b0022" stroke-opacity=".22" stroke-width="1.1"/>
+          <path d="M22 44C22 28 33 12 44 6" stroke="#fff" stroke-opacity=".85" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+        <path d="M40 25c1.4 7 4 9.6 11 11-7 1.4-9.6 4-11 11-1.4-7-4-9.6-11-11 7-1.4 9.6-4 11-11Z" fill="#fff" opacity=".92"/>
+        <path d="M63 66c.8 4 2.3 5.5 6.3 6.3-4 .8-5.5 2.3-6.3 6.3-.8-4-2.3-5.5-6.3-6.3 4-.8 5.5-2.3 6.3-6.3Z" fill="#fff" opacity=".55"/>
+      </symbol>
+
+      <!-- Teardrop / pear crystal -->
+      <symbol id="jewel-teardrop" viewBox="0 0 100 100">
+        <path d="M50 3c10 17 36 43 36 64 0 17-16 30-36 30S14 84 14 67c0-21 26-47 36-64Z" fill="currentColor"/>
+        <g clip-path="url(#clipDrop)">
+          <path d="M50 3 14 67c0 17 16 30 36 30Z" fill="#fff" opacity=".18"/>
+          <path d="M50 3 86 67c0 17-16 30-36 30Z" fill="#3b0022" opacity=".2"/>
+          <path d="M50 24c7 14 22 28 22 43 0 11-10 18-22 18S28 78 28 67c0-15 15-29 22-43Z" fill="#fff" opacity=".2"/>
+          <path d="M50 24c7 14 22 28 22 43 0 11-10 18-22 18Z" fill="#3b0022" opacity=".1"/>
+          <path d="M50 85 30 62 50 40 70 62Z" fill="#fff" opacity=".16"/>
+          <path d="M50 85 14 67l16-14Z" fill="#3b0022" opacity=".18"/>
+        </g>
+        <g fill="none" stroke-linejoin="round">
+          <path d="M50 24c7 14 22 28 22 43 0 11-10 18-22 18s-22-7-22-18c0-15 15-29 22-43Z" stroke="#fff" stroke-opacity=".5" stroke-width="1.3"/>
+          <path d="M50 4v80M50 40 30 62M50 40l20 22" stroke="#fff" stroke-opacity=".24" stroke-width="1.1"/>
+          <path d="M50 40 72 60M50 84 30 78" stroke="#3b0022" stroke-opacity=".2" stroke-width="1.1"/>
+          <path d="M23 65c0-12 9-25 19-37" stroke="#fff" stroke-opacity=".85" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+        <path d="M37 58c1.5 7.5 4.2 10.2 11.7 11.7C41.2 71.2 38.5 73.9 37 81.4c-1.5-7.5-4.2-10.2-11.7-11.7C32.8 68.2 35.5 65.5 37 58Z" fill="#fff" opacity=".92" transform="translate(8 -10)"/>
+      </symbol>
+
+      <!-- Round brilliant crystal -->
+      <symbol id="jewel-round" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="currentColor"/>
+        <g clip-path="url(#clipRound)">
+          <path d="M50 50 50 5A45 45 0 0 1 82 18Z" fill="#fff" opacity=".28"/>
+          <path d="M50 50 82 18A45 45 0 0 1 95 50Z" fill="#3b0022" opacity=".16"/>
+          <path d="M50 50 95 50A45 45 0 0 1 82 82Z" fill="#3b0022" opacity=".28"/>
+          <path d="M50 50 82 82A45 45 0 0 1 50 95Z" fill="#3b0022" opacity=".16"/>
+          <path d="M50 50 50 95A45 45 0 0 1 18 82Z" fill="#fff" opacity=".12"/>
+          <path d="M50 50 18 82A45 45 0 0 1 5 50Z" fill="#3b0022" opacity=".12"/>
+          <path d="M50 50 5 50A45 45 0 0 1 18 18Z" fill="#fff" opacity=".26"/>
+          <path d="M50 50 18 18A45 45 0 0 1 50 5Z" fill="#fff" opacity=".15"/>
+          <circle cx="50" cy="50" r="24" fill="#fff" opacity=".2"/>
+        </g>
+        <circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/>
+        <path d="M50 26 67 50 50 74 33 50Z" fill="#fff" opacity=".18"/>
+        <g stroke-width="1.1" fill="none">
+          <path d="M50 26V5M67 50h27M50 74v21M33 50H6M67 50l15 32M33 50 18 82M67 50l15-32M33 50 18 18" stroke="#fff" stroke-opacity=".35"/>
+          <path d="M50 26V5M67 50h27M50 74v21M67 50l15 32" stroke="#3b0022" stroke-opacity=".16"/>
+        </g>
+        <path d="M50 26 67 50 50 74 33 50Z" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/>
+        <path d="M12 38C14 24 24 13 37 9" stroke="#fff" stroke-opacity=".9" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M38 34c1.5 7.5 4.2 10.2 11.7 11.7C42.2 47.2 39.5 49.9 38 57.4c-1.5-7.5-4.2-10.2-11.7-11.7C33.8 44.2 36.5 41.5 38 34Z" fill="#fff" opacity=".95"/>
+      </symbol>
+
+      <!-- Brilliant-cut diamond crystal -->
+      <symbol id="jewel-diamond" viewBox="0 0 100 100">
+        <path d="M25 9h50l23 29-48 58L2 38Z" fill="currentColor"/>
+        <g clip-path="url(#clipDiamond)">
+          <path d="M25 9 40 38h20L75 9Z" fill="#fff" opacity=".3"/>
+          <path d="M2 38 25 9l15 29Z" fill="#fff" opacity=".14"/>
+          <path d="M98 38 75 9 60 38Z" fill="#3b0022" opacity=".16"/>
+          <path d="M2 38h38L50 96Z" fill="#3b0022" opacity=".1"/>
+          <path d="M60 38h38L50 96Z" fill="#3b0022" opacity=".26"/>
+          <path d="M40 38h20L50 96Z" fill="#fff" opacity=".22"/>
+          <path d="M25 9 50 38 40 38Z" fill="#3b0022" opacity=".1"/>
+          <path d="M50 38 60 38 50 96Z" fill="#fff" opacity=".2"/>
+        </g>
+        <g fill="none" stroke-linejoin="round">
+          <path d="M40 38h20L50 96M25 9 40 38M75 9 60 38M2 38h38M60 38h38" stroke="#fff" stroke-opacity=".4" stroke-width="1.2"/>
+          <path d="M60 38 50 96M40 38 50 96" stroke="#3b0022" stroke-opacity=".2" stroke-width="1.2"/>
+          <path d="M25 9h50l23 29H2Z" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/>
+          <path d="M14 25 23 13" stroke="#fff" stroke-opacity=".9" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+        <path d="M50 40 58 52 50 68 42 52Z" fill="#fff" opacity=".24"/>
+        <path d="M46 50c1 5 2.6 6.6 7.6 7.6-5 1-6.6 2.6-7.6 7.6-1-5-2.6-6.6-7.6-7.6 5-1 6.6-2.6 7.6-7.6Z" fill="#fff" opacity=".9" transform="translate(-8 -6)"/>
+      </symbol>
+
+      <!-- Cushion-cut square crystal -->
+      <symbol id="jewel-square" viewBox="0 0 100 100">
+        <path d="M19 5h62l14 14v62l-14 14H19L5 81V19Z" fill="currentColor"/>
+        <g clip-path="url(#clipSquare)">
+          <path d="M19 5h62l14 14-14 14H19L5 19Z" fill="#fff" opacity=".26"/>
+          <path d="M5 19 19 33v34L5 81Z" fill="#fff" opacity=".18"/>
+          <path d="M95 19 81 33v34l14 14Z" fill="#3b0022" opacity=".2"/>
+          <path d="M19 95h62L67 81H33Z" fill="#3b0022" opacity=".28"/>
+          <path d="M81 33H67v34h14l14 14V19Z" fill="#3b0022" opacity=".12"/>
+          <path d="M33 33h34v34H33Z" fill="#fff" opacity=".24"/>
+        </g>
+        <g fill="none" stroke-linejoin="round">
+          <path d="M19 33h62M19 67h62M33 19v62M67 19v62" stroke="#fff" stroke-opacity=".34" stroke-width="1.2"/>
+          <path d="M33 33h34v34H33Z" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/>
+          <path d="M19 5h62l14 14v62l-14 14H19L5 81V19Z" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/>
+          <path d="M13 24 24 12" stroke="#fff" stroke-opacity=".9" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+        <path d="M36 36 50 42 64 36v12l6 6-6 6v6H36v-6l-6-6 6-6Z" fill="#fff" opacity=".16"/>
+        <path d="M44 42c1.3 6.6 3.8 9.1 10.4 10.4C47.8 53.7 45.3 56.2 44 62.8c-1.3-6.6-3.8-9.1-10.4-10.4C40.2 51.1 42.7 48.6 44 42Z" fill="#fff" opacity=".9" transform="translate(4 -4)"/>
+      </symbol>
+
+      <!-- Four-point sparkle -->
+      <symbol id="jewel-sparkle" viewBox="0 0 100 100">
+        <path d="M50 0c4 32 18 46 50 50-32 4-46 18-50 50-4-32-18-46-50-50C32 46 46 32 50 0Z" fill="currentColor"/>
+        <path d="M50 0c4 32 18 46 50 50-32 4-46 18-50 50V0Z" fill="#fff" opacity=".25"/>
+        <path d="M50 26c2 16 8 22 24 24-16 2-22 8-24 24-2-16-8-22-24-24 16-2 22-8 24-24Z" fill="#fff" opacity=".85"/>
+      </symbol>
+
+      <!-- Piped cream rosette for the cake -->
+      <symbol id="rosette" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="43" fill="currentColor"/>
+        <path d="M50 86C21 85 5 64 11 40 17 17 43 4 67 12c24 8 34 40 17 61-15 19-47 23-63 3-15-19-3-45 19-50 21-5 40 13 35 33-5 18-32 23-42 8-8-12 2-28 17-25 11 2 14 16 5 22-7 5-16-1-14-9" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="12" stroke-linecap="round"/>
+        <path d="M50 83C25 82 10 63 15 42 20 21 43 9 64 16c22 7 31 35 16 54-13 18-42 22-56 5-13-16-3-39 16-43 18-4 34 11 30 28-4 16-27 20-36 7-7-10 1-24 14-22 10 2 12 14 5 19" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="39" cy="25" rx="16" ry="8" fill="#fff" opacity=".18" transform="rotate(-32 39 25)"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="page-bg" aria-hidden="true">
+    <span class="bg-orb bg-orb-a"></span>
+    <span class="bg-orb bg-orb-b"></span>
+    <span class="bg-orb bg-orb-c"></span>
+  </div>
+  <div class="jewel-field" id="jewelField" aria-hidden="true"></div>
+  <div class="sparkle-field" id="sparkleField" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="app">
+    <section class="screen gate" id="gate" aria-labelledby="gateTitle">
+      <div class="gate-brand" aria-hidden="true">
+        <span class="brand-line"></span>
+        <span>a little surprise</span>
+        <span class="brand-line"></span>
+      </div>
+
+      <div class="gate-card" id="gateCard">
+        <svg class="card-gem card-gem-tl" aria-hidden="true" style="color:#ff2e93"><use href="#jewel-diamond"></use></svg>
+        <svg class="card-gem card-gem-tr" aria-hidden="true" style="color:#2b8cff"><use href="#jewel-heart"></use></svg>
+        <svg class="card-gem card-gem-bl" aria-hidden="true" style="color:#ffcc17"><use href="#jewel-star"></use></svg>
+        <svg class="card-gem card-gem-br" aria-hidden="true" style="color:#9b30e8"><use href="#jewel-flower"></use></svg>
+        <div class="gate-emblem" aria-hidden="true">
+          <span class="emblem-glow"></span>
+          <svg class="emblem-jewel emblem-heart"><use href="#jewel-heart"></use></svg>
+          <svg class="emblem-jewel emblem-diamond"><use href="#jewel-diamond"></use></svg>
+          <svg class="emblem-jewel emblem-star"><use href="#jewel-star"></use></svg>
+          <span class="emblem-twinkle">✦</span>
+        </div>
+
+        <p class="overline">something special</p>
+        <h1 class="gate-title" id="gateTitle">Just for You</h1>
+        <p class="gate-intro">There&rsquo;s a small surprise waiting inside.<br>Enter the password to open it.</p>
+
+        <form class="gate-form" id="gateForm" novalidate>
+          <label class="field-label" for="password">Password</label>
+          <div class="password-field">
+            <span class="field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2"/><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M12 15v2"/></svg>
+            </span>
+            <input type="password" id="password" name="password" placeholder="Enter password" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="hintText passwordError" required>
+            <button class="eye-button" id="eyeButton" type="button" aria-label="Show password" aria-pressed="false">
+              <svg class="eye-open" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+              <svg class="eye-closed" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.2A10.6 10.6 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-3 3.5"/><path d="M6.2 6.7C3.9 8.4 2.5 12 2.5 12s3.5 6 9.5 6a10 10 0 0 0 4.3-1"/></svg>
+            </button>
+          </div>
+
+          <p class="form-error" id="passwordError" role="alert"></p>
+
+          <button class="open-button" id="openButton" type="submit">
+            <span class="button-label">Open the Surprise</span>
+            <span class="button-icon" aria-hidden="true">→</span>
+            <span class="button-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <div class="hint-row" id="hintRow">
+          <span class="hint-star" aria-hidden="true">✦</span>
+          <span>Hint: <em id="hintText">&ldquo;sweetheart&rdquo; in Indonesian</em></span>
+        </div>
+
+        <div class="card-divider" aria-hidden="true"><span></span>✦<span></span></div>
+        <p class="gate-footnote">made with love</p>
+      </div>
+
+      <p class="gate-bottom-note">One password. One little surprise.</p>
+    </section>
+
+    <section class="screen celebration" id="celebration" aria-labelledby="birthdayTitle" hidden>
+      <div class="celebrate-inner">
+        <header class="celebrate-top">
+          <span class="top-line"></span>
+          <span class="top-date" id="todayDate">for you, today</span>
+          <span class="top-line"></span>
+        </header>
+
+        <div class="cake-scene" id="cakeScene">
+          <div class="cake-halo" aria-hidden="true"></div>
+          <div class="cake-rays" aria-hidden="true"></div>
+
+          <svg class="floating-jewel fj-1" aria-hidden="true"><use href="#jewel-heart"></use></svg>
+          <svg class="floating-jewel fj-2" aria-hidden="true"><use href="#jewel-star"></use></svg>
+          <svg class="floating-jewel fj-3" aria-hidden="true"><use href="#jewel-diamond"></use></svg>
+          <svg class="floating-jewel fj-4" aria-hidden="true"><use href="#jewel-flower"></use></svg>
+          <svg class="floating-jewel fj-5" aria-hidden="true"><use href="#jewel-teardrop"></use></svg>
+          <svg class="floating-jewel fj-6" aria-hidden="true"><use href="#jewel-sparkle"></use></svg>
+          <span class="scene-sparkle ss-1" aria-hidden="true">✦</span>
+          <span class="scene-sparkle ss-2" aria-hidden="true">✧</span>
+          <span class="scene-sparkle ss-3" aria-hidden="true">✦</span>
+          <span class="scene-sparkle ss-4" aria-hidden="true">✧</span>
+
+          <div class="cake-wrap" id="cakeWrap">
+            <svg class="cake-svg" viewBox="0 0 560 580" role="img" aria-label="Birthday cake with cream frosting, colorful crystals, and three lit candles">
+              <defs>
+                <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#eccfa8"/>
+                  <stop offset=".18" stop-color="#fbeed8"/>
+                  <stop offset=".45" stop-color="#fff9ee"/>
+                  <stop offset=".72" stop-color="#f7e3c5"/>
+                  <stop offset=".9" stop-color="#e9cba3"/>
+                  <stop offset="1" stop-color="#dcb88d"/>
+                </linearGradient>
+                <linearGradient id="bodyShade" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#b98a5e" stop-opacity=".22"/>
+                  <stop offset=".22" stop-color="#b98a5e" stop-opacity="0"/>
+                  <stop offset=".8" stop-color="#8a5a36" stop-opacity="0"/>
+                  <stop offset="1" stop-color="#8a5a36" stop-opacity=".28"/>
+                </linearGradient>
+                <radialGradient id="topGrad" cx=".42" cy=".38" r=".75">
+                  <stop offset="0" stop-color="#fffdf7"/>
+                  <stop offset=".55" stop-color="#fdf2df"/>
+                  <stop offset="1" stop-color="#f1dcc0"/>
+                </radialGradient>
+                <radialGradient id="glowGrad" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#ffe6a3" stop-opacity=".9"/>
+                  <stop offset=".45" stop-color="#ffcf7a" stop-opacity=".35"/>
+                  <stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="shadowGrad" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#5c1f43" stop-opacity=".5"/>
+                  <stop offset=".65" stop-color="#5c1f43" stop-opacity=".18"/>
+                  <stop offset="1" stop-color="#5c1f43" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="flameOuter" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0" stop-color="#ff8a3d"/>
+                  <stop offset=".5" stop-color="#ffb347"/>
+                  <stop offset="1" stop-color="#ffe38a"/>
+                </linearGradient>
+                <linearGradient id="flameInner" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0" stop-color="#fff0b8"/>
+                  <stop offset="1" stop-color="#ffffff"/>
+                </linearGradient>
+                <linearGradient id="candlePink" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#e46aa0"/>
+                  <stop offset=".45" stop-color="#ffa5cb"/>
+                  <stop offset="1" stop-color="#d9548f"/>
+                </linearGradient>
+                <linearGradient id="candleBlue" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#3f6bc4"/>
+                  <stop offset=".45" stop-color="#8fb4ff"/>
+                  <stop offset="1" stop-color="#3459a8"/>
+                </linearGradient>
+                <linearGradient id="candleGreen" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#2f9558"/>
+                  <stop offset=".45" stop-color="#7bd693"/>
+                  <stop offset="1" stop-color="#237a47"/>
+                </linearGradient>
+                <pattern id="stripesPink" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+                  <rect width="14" height="14" fill="url(#candlePink)"/>
+                  <rect width="4" height="14" fill="#fff2f8" opacity=".85"/>
+                </pattern>
+                <pattern id="stripesGreen" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(-36)">
+                  <rect width="15" height="15" fill="url(#candleGreen)"/>
+                  <rect width="4.5" height="15" fill="#eafff0" opacity=".82"/>
+                </pattern>
+                <pattern id="dotsBlue" width="14" height="14" patternUnits="userSpaceOnUse">
+                  <rect width="14" height="14" fill="url(#candleBlue)"/>
+                  <circle cx="4" cy="4" r="2.1" fill="#eaf2ff" opacity=".92"/>
+                  <circle cx="11" cy="11" r="2.1" fill="#eaf2ff" opacity=".92"/>
+                </pattern>
+
+                <filter id="rosetteShadow" x="-30%" y="-30%" width="160%" height="170%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="3.2" flood-color="#8a5a36" flood-opacity=".32"/>
+                </filter>
+                <filter id="gemShadow" x="-40%" y="-40%" width="180%" height="190%">
+                  <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#5a2d3f" flood-opacity=".35"/>
+                </filter>
+                <filter id="cakeShadowFilter" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#6b2247" flood-opacity=".35"/>
+                </filter>
+                <filter id="softBlur" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="7"/>
+                </filter>
+                <filter id="smokeBlur" x="-80%" y="-80%" width="260%" height="260%">
+                  <feGaussianBlur stdDeviation="2.4"/>
+                </filter>
+
+                <clipPath id="topClip">
+                  <ellipse cx="280" cy="252" rx="172" ry="53"/>
+                </clipPath>
+                <clipPath id="bodyClip">
+                  <path d="M96 256v172a184 62 0 0 0 368 0V256Z"/>
+                </clipPath>
+              </defs>
+
+              <!-- floor shadow -->
+              <ellipse cx="280" cy="512" rx="240" ry="40" fill="url(#shadowGrad)"/>
+
+              <!-- CAKE -->
+              <g filter="url(#cakeShadowFilter)">
+                <!-- side body -->
+                <path d="M96 256v172a184 62 0 0 0 368 0V256Z" fill="url(#bodyGrad)"/>
+                <path d="M96 256v172a184 62 0 0 0 368 0V256Z" fill="url(#bodyShade)"/>
+                <!-- soft frosting spatula marks -->
+                <g fill="none" stroke="#fff" stroke-linecap="round" opacity=".5">
+                  <path d="M132 298c8 34 9 72 3 108" stroke-width="7" stroke-opacity=".45"/>
+                  <path d="M176 306c4 30 5 62 3 92" stroke-width="5" stroke-opacity=".32"/>
+                  <path d="M428 298c-8 34-9 72-3 108" stroke-width="7" stroke-opacity=".28"/>
+                </g>
+                <g fill="none" stroke="#c99a6e" stroke-linecap="round" opacity=".35">
+                  <path d="M408 310c6 32 7 62 4 92" stroke-width="5"/>
+                  <path d="M368 318c3 28 4 54 3 80" stroke-width="4"/>
+                </g>
+
+                <!-- gems on the cake side -->
+                <g clip-path="url(#bodyClip)">
+                  <!-- upper row -->
+                  <g transform="translate(122 333) rotate(-8)" color="#ec2f8a" filter="url(#gemShadow)">
+                    <use href="#jewel-diamond" x="-21" y="-21" width="42" height="42"/>
+                  </g>
+                  <g transform="translate(160 352) rotate(8)" color="#2ca8e6" filter="url(#gemShadow)">
+                    <use href="#jewel-flower" x="-22" y="-22" width="44" height="44"/>
+                  </g>
+                  <g transform="translate(204 362) rotate(16)" color="#5cc23f" filter="url(#gemShadow)">
+                    <use href="#jewel-oval" x="-20" y="-23" width="40" height="46"/>
+                  </g>
+                  <g transform="translate(250 366) rotate(-8)" color="#ff9a1f" filter="url(#gemShadow)">
+                    <use href="#jewel-teardrop" x="-20" y="-23" width="40" height="46"/>
+                  </g>
+                  <g transform="translate(298 368) rotate(4)" color="#ff5c9e" filter="url(#gemShadow)">
+                    <use href="#jewel-heart" x="-23" y="-23" width="46" height="46"/>
+                  </g>
+                  <g transform="translate(344 364) rotate(-8)" color="#f6b21b" filter="url(#gemShadow)">
+                    <use href="#jewel-square" x="-22" y="-22" width="44" height="44"/>
+                  </g>
+                  <g transform="translate(390 354) rotate(12)" color="#ec2f8a" filter="url(#gemShadow)">
+                    <use href="#jewel-diamond" x="-21" y="-21" width="42" height="42"/>
+                  </g>
+                  <g transform="translate(430 338) rotate(-6)" color="#9b3fd6" filter="url(#gemShadow)">
+                    <use href="#jewel-flower" x="-20" y="-20" width="40" height="40"/>
+                  </g>
+                  <!-- lower row -->
+                  <g transform="translate(141 388) rotate(10)" color="#9b3fd6" filter="url(#gemShadow)">
+                    <use href="#jewel-heart" x="-22" y="-22" width="44" height="44"/>
+                  </g>
+                  <g transform="translate(182 399) rotate(-10)" color="#21c7b6" filter="url(#gemShadow)">
+                    <use href="#jewel-square" x="-22" y="-22" width="44" height="44"/>
+                  </g>
+                  <g transform="translate(227 407) rotate(-12)" color="#b23ad8" filter="url(#gemShadow)">
+                    <use href="#jewel-flower" x="-21" y="-21" width="42" height="42"/>
+                  </g>
+                  <g transform="translate(274 412) rotate(8)" color="#2a8fe0" filter="url(#gemShadow)">
+                    <use href="#jewel-diamond" x="-21" y="-21" width="42" height="42"/>
+                  </g>
+                  <g transform="translate(321 410) rotate(8)" color="#ff7d2e" filter="url(#gemShadow)">
+                    <use href="#jewel-star" x="-23" y="-23" width="46" height="46"/>
+                  </g>
+                  <g transform="translate(367 402) rotate(-6)" color="#2aa7e8" filter="url(#gemShadow)">
+                    <use href="#jewel-teardrop" x="-21" y="-24" width="42" height="48"/>
+                  </g>
+                  <g transform="translate(410 388) rotate(6)" color="#ff4f9a" filter="url(#gemShadow)">
+                    <use href="#jewel-heart" x="-22" y="-22" width="44" height="44"/>
+                  </g>
+                  <g transform="translate(444 370) rotate(-10)" color="#21c7b6" filter="url(#gemShadow)">
+                    <use href="#jewel-oval" x="-17" y="-20" width="34" height="40"/>
+                  </g>
+                </g>
+
+                <!-- bottom piped border -->
+                <g filter="url(#rosetteShadow)">
+                  <use href="#rosette" x="59" y="403" width="74" height="74" color="#f0d6b4"/>
+                  <use href="#rosette" x="82" y="421" width="78" height="78" color="#fdf2e2"/>
+                  <use href="#rosette" x="124" y="435" width="80" height="80" color="#f5e0c4"/>
+                  <use href="#rosette" x="181" y="444" width="82" height="82" color="#fff8ec"/>
+                  <use href="#rosette" x="246" y="447" width="82" height="82" color="#f8e6cc"/>
+                  <use href="#rosette" x="309" y="443" width="82" height="82" color="#fff8ec"/>
+                  <use href="#rosette" x="366" y="433" width="80" height="80" color="#f2dabc"/>
+                  <use href="#rosette" x="407" y="417" width="78" height="78" color="#fcf0de"/>
+                  <use href="#rosette" x="429" y="399" width="74" height="74" color="#ead0ae"/>
+                </g>
+
+                <!-- back rosettes of the top rim -->
+                <g filter="url(#rosetteShadow)">
+                  <use href="#rosette" x="104" y="194" width="68" height="68" color="#eed5b3"/>
+                  <use href="#rosette" x="136" y="168" width="70" height="70" color="#fbf0df"/>
+                  <use href="#rosette" x="178" y="152" width="70" height="70" color="#f3ddbf"/>
+                  <use href="#rosette" x="224" y="146" width="70" height="70" color="#fff7ea"/>
+                  <use href="#rosette" x="270" y="142" width="72" height="72" color="#f6e3c7"/>
+                  <use href="#rosette" x="318" y="146" width="70" height="70" color="#fdf2e1"/>
+                  <use href="#rosette" x="364" y="152" width="70" height="70" color="#f0d8b8"/>
+                  <use href="#rosette" x="408" y="168" width="70" height="70" color="#fbeedb"/>
+                  <use href="#rosette" x="440" y="194" width="68" height="68" color="#ead0ae"/>
+                </g>
+
+                <!-- top surface -->
+                <ellipse cx="280" cy="252" rx="178" ry="58" fill="url(#topGrad)"/>
+                <ellipse cx="280" cy="252" rx="178" ry="58" fill="none" stroke="#e8cda9" stroke-width="2" opacity=".55"/>
+
+                <!-- sprinkles -->
+                <g clip-path="url(#topClip)">
+                  <g opacity=".96">
+                    <rect x="158" y="240" width="13" height="5" rx="2.5" fill="#ff5c9e" transform="rotate(24 164 242)"/>
+                    <rect x="188" y="262" width="12" height="5" rx="2.5" fill="#ffd23f" transform="rotate(-32 194 264)"/>
+                    <rect x="214" y="236" width="12" height="5" rx="2.5" fill="#3ec6ff" transform="rotate(62 220 238)"/>
+                    <rect x="232" y="276" width="12" height="5" rx="2.5" fill="#7ee060" transform="rotate(-12 238 278)"/>
+                    <rect x="264" y="258" width="12" height="5" rx="2.5" fill="#ff8a3d" transform="rotate(40 270 260)"/>
+                    <rect x="286" y="278" width="12" height="5" rx="2.5" fill="#b56cff" transform="rotate(-40 292 280)"/>
+                    <rect x="312" y="252" width="12" height="5" rx="2.5" fill="#ff5c9e" transform="rotate(18 318 254)"/>
+                    <rect x="346" y="272" width="12" height="5" rx="2.5" fill="#ffd23f" transform="rotate(-24 352 274)"/>
+                    <rect x="368" y="246" width="12" height="5" rx="2.5" fill="#21c7b6" transform="rotate(48 374 248)"/>
+                    <rect x="392" y="256" width="12" height="5" rx="2.5" fill="#ff7a4a" transform="rotate(-18 398 258)"/>
+                    <rect x="184" y="248" width="11" height="5" rx="2.5" fill="#b56cff" transform="rotate(-52 190 250)"/>
+                    <rect x="252" y="290" width="11" height="5" rx="2.5" fill="#ffd23f" transform="rotate(8 258 292)"/>
+                    <rect x="330" y="288" width="11" height="5" rx="2.5" fill="#3ec6ff" transform="rotate(-8 336 290)"/>
+                    <rect x="406" y="240" width="11" height="5" rx="2.5" fill="#7ee060" transform="rotate(66 412 242)"/>
+                    <rect x="140" y="254" width="11" height="5" rx="2.5" fill="#ffd23f" transform="rotate(12 146 256)"/>
+                    <rect x="298" y="232" width="12" height="5" rx="2.5" fill="#fff" transform="rotate(-28 304 234)"/>
+                    <rect x="214" y="258" width="12" height="5" rx="2.5" fill="#ff5c9e" transform="rotate(-22 220 260)"/>
+                    <rect x="356" y="262" width="12" height="5" rx="2.5" fill="#b56cff" transform="rotate(36 362 264)"/>
+                    <rect x="240" y="248" width="11" height="5" rx="2.5" fill="#7ee060" transform="rotate(70 246 250)"/>
+                    <circle cx="170" cy="266" r="2.6" fill="#ff8a3d"/>
+                    <circle cx="202" cy="240" r="2.6" fill="#ff5c9e"/>
+                    <circle cx="228" cy="292" r="2.6" fill="#3ec6ff"/>
+                    <circle cx="262" cy="272" r="2.6" fill="#ffd23f"/>
+                    <circle cx="300" cy="266" r="2.6" fill="#ff5c9e"/>
+                    <circle cx="338" cy="270" r="2.6" fill="#7ee060"/>
+                    <circle cx="380" cy="278" r="2.6" fill="#ffd23f"/>
+                    <circle cx="420" cy="254" r="2.6" fill="#ff5c9e"/>
+                    <circle cx="192" cy="278" r="2.6" fill="#b56cff"/>
+                    <circle cx="322" cy="236" r="2.6" fill="#ff8a3d"/>
+                    <circle cx="248" cy="228" r="2.6" fill="#3ec6ff"/>
+                    <circle cx="396" cy="238" r="2.6" fill="#21c7b6"/>
+                    <rect x="272" y="246" width="12" height="5" rx="2.5" fill="#ffd23f" transform="rotate(44 278 248)"/>
+                    <rect x="316" y="268" width="12" height="5" rx="2.5" fill="#ff5c9e" transform="rotate(-58 322 270)"/>
+                    <rect x="178" y="252" width="12" height="5" rx="2.5" fill="#3ec6ff" transform="rotate(30 184 254)"/>
+                    <rect x="362" y="236" width="12" height="5" rx="2.5" fill="#ff8a3d" transform="rotate(-40 368 238)"/>
+                  </g>
+                </g>
+
+                <!-- front rosettes of the top rim -->
+                <g filter="url(#rosetteShadow)">
+                  <use href="#rosette" x="67" y="227" width="74" height="74" color="#f3ddc0"/>
+                  <use href="#rosette" x="84" y="240" width="80" height="80" color="#fff7ea"/>
+                  <use href="#rosette" x="123" y="254" width="82" height="82" color="#f4ddbe"/>
+                  <use href="#rosette" x="176" y="263" width="84" height="84" color="#fffaf0"/>
+                  <use href="#rosette" x="238" y="266" width="84" height="84" color="#f7e5ca"/>
+                  <use href="#rosette" x="300" y="263" width="84" height="84" color="#fff8ec"/>
+                  <use href="#rosette" x="355" y="254" width="82" height="82" color="#f2dabb"/>
+                  <use href="#rosette" x="396" y="240" width="80" height="80" color="#fcf0de"/>
+                  <use href="#rosette" x="420" y="225" width="74" height="74" color="#ecd2b0"/>
+                </g>
+
+                <!-- extra glossy highlight on frosting -->
+                <path d="M160 492c40 16 90 22 130 18" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="5" stroke-linecap="round"/>
+              </g>
+
+              <!-- CANDLES -->
+              <g class="candles">
+                <!-- glow behind flames -->
+                <g class="flame-glow">
+                  <ellipse cx="225" cy="128" rx="44" ry="52" fill="url(#glowGrad)"/>
+                  <ellipse cx="282" cy="132" rx="46" ry="54" fill="url(#glowGrad)"/>
+                  <ellipse cx="340" cy="112" rx="46" ry="54" fill="url(#glowGrad)"/>
+                </g>
+
+                <!-- pink candle (left) -->
+                <g transform="rotate(-5 225 240)">
+                  <ellipse cx="225" cy="238" rx="13" ry="5" fill="#d9b48c" opacity=".55"/>
+                  <rect x="215" y="148" width="20" height="92" rx="7" fill="url(#stripesPink)"/>
+                  <rect x="215" y="148" width="20" height="92" rx="7" fill="url(#bodyShade)" opacity=".5"/>
+                  <path d="M215 156c0 9 5 12 7 5 2 8 6 14 6 2v-14h-13Z" fill="#ffd0e4"/>
+                  <rect x="223" y="140" width="4" height="12" rx="2" fill="#5b3a36"/>
+                  <ellipse cx="225" cy="148" rx="10" ry="4" fill="#ffe3ef" opacity=".8"/>
+                  <g class="flame flame-1" transform="translate(225 140)">
+                    <g class="flame-body">
+                      <path d="M0 0C8-6 14-19 8-32 5-39 9-46 4-54 1-44-10-38-11-23-12-12-6-4 0 0Z" fill="url(#flameOuter)"/>
+                      <path d="M0-3C5-8 8-17 5-26 3-31 5-36 3-41 1-34-6-29-6-19-6-11-3-6 0-3Z" fill="url(#flameInner)"/>
+                      <path d="M0-7C2-11 3-16 2-21 1-16-2-13-2-10-2-8-1-7 0-7Z" fill="#fff" opacity=".9"/>
+                    </g>
+                  </g>
+                </g>
+
+                <!-- blue dotted candle (middle) -->
+                <g transform="rotate(2 282 245)">
+                  <ellipse cx="282" cy="243" rx="13" ry="5" fill="#d9b48c" opacity=".55"/>
+                  <rect x="272" y="154" width="20" height="90" rx="7" fill="url(#dotsBlue)"/>
+                  <rect x="272" y="154" width="20" height="90" rx="7" fill="url(#bodyShade)" opacity=".5"/>
+                  <path d="M272 161c0 8 5 11 7 4 2 8 6 13 6 2v-13h-13Z" fill="#a9c6ff"/>
+                  <rect x="280" y="146" width="4" height="12" rx="2" fill="#4b3b3e"/>
+                  <ellipse cx="282" cy="154" rx="10" ry="4" fill="#dbe8ff" opacity=".8"/>
+                  <g class="flame flame-2" transform="translate(282 146)">
+                    <g class="flame-body">
+                      <path d="M0 0C8-6 14-19 8-32 5-39 9-46 4-54 1-44-10-38-11-23-12-12-6-4 0 0Z" fill="url(#flameOuter)"/>
+                      <path d="M0-3C5-8 8-17 5-26 3-31 5-36 3-41 1-34-6-29-6-19-6-11-3-6 0-3Z" fill="url(#flameInner)"/>
+                      <path d="M0-7C2-11 3-16 2-21 1-16-2-13-2-10-2-8-1-7 0-7Z" fill="#fff" opacity=".9"/>
+                    </g>
+                  </g>
+                </g>
+
+                <!-- green candle (right) -->
+                <g transform="rotate(6 340 236)">
+                  <ellipse cx="340" cy="234" rx="13" ry="5" fill="#d9b48c" opacity=".55"/>
+                  <rect x="330" y="142" width="21" height="93" rx="7" fill="url(#stripesGreen)"/>
+                  <rect x="330" y="142" width="21" height="93" rx="7" fill="url(#bodyShade)" opacity=".5"/>
+                  <path d="M330 150c0 8 5 11 7 4 2 8 6 13 6 2v-14h-13Z" fill="#b9f0c8"/>
+                  <rect x="338" y="134" width="4" height="12" rx="2" fill="#463a34"/>
+                  <ellipse cx="340" cy="142" rx="10" ry="4" fill="#dcffe6" opacity=".8"/>
+                  <g class="flame flame-3" transform="translate(340 134)">
+                    <g class="flame-body">
+                      <path d="M0 0C8-6 14-19 8-32 5-39 9-46 4-54 1-44-10-38-11-23-12-12-6-4 0 0Z" fill="url(#flameOuter)"/>
+                      <path d="M0-3C5-8 8-17 5-26 3-31 5-36 3-41 1-34-6-29-6-19-6-11-3-6 0-3Z" fill="url(#flameInner)"/>
+                      <path d="M0-7C2-11 3-16 2-21 1-16-2-13-2-10-2-8-1-7 0-7Z" fill="#fff" opacity=".9"/>
+                    </g>
+                  </g>
+                </g>
+
+                <!-- smoke wisps (visible after candles are blown) -->
+                <g class="smoke" fill="none" stroke="#fff" stroke-linecap="round" filter="url(#smokeBlur)">
+                  <path class="smoke-1" d="M225 136c-10-14 10-24 0-40s8-26 0-40" stroke-width="6"/>
+                  <path class="smoke-2" d="M282 142c-10-14 10-24 0-40s8-26 0-40" stroke-width="6"/>
+                  <path class="smoke-3" d="M340 130c-10-14 10-24 0-40s8-26 0-40" stroke-width="6"/>
+                </g>
+              </g>
+
+              <!-- little sparkles around cake -->
+              <g class="cake-sparkles" fill="#fff">
+                <path class="cs cs-1" d="M52 150c1.5 10 5 13.5 15 15-10 1.5-13.5 5-15 15-1.5-10-5-13.5-15-15 10-1.5 13.5-5 15-15Z"/>
+                <path class="cs cs-2" d="M506 190c1 7 3.5 9.5 10.5 10.5-7 1-9.5 3.5-10.5 10.5-1-7-3.5-9.5-10.5-10.5 7-1 9.5-3.5 10.5-10.5Z"/>
+                <path class="cs cs-3" d="M478 86c.8 5 2.5 6.8 7.5 7.5-5 .7-6.7 2.5-7.5 7.5-.8-5-2.5-6.8-7.5-7.5 5-.7 6.7-2.5 7.5-7.5Z"/>
+                <path class="cs cs-4" d="M76 290c.8 5 2.5 6.8 7.5 7.5-5 .7-6.7 2.5-7.5 7.5-.8-5-2.5-6.8-7.5-7.5 5-.7 6.7-2.5 7.5-7.5Z"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Stage 1: blow the candles -->
+        <div class="wish-prompt" id="wishPrompt">
+          <p class="prompt-eyebrow">a little tradition</p>
+          <h2 class="prompt-title">Close your eyes and make a wish.</h2>
+          <button class="blow-button" id="blowButton" type="button">
+            <span class="blow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M3 12h13a3 3 0 1 1-3 3"/><path d="M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/></svg>
+            </span>
+            <span>Blow the Candles</span>
+          </button>
+          <p class="prompt-sub">Tap when you&rsquo;re ready.</p>
+        </div>
+
+        <!-- Stage 2: the big reveal -->
+        <div class="reveal" id="reveal">
+          <p class="reveal-eyebrow"><span></span> Today is your day <span></span></p>
+          <h1 class="birthday-title" id="birthdayTitle">
+            <span class="hb-line hb-happy">Happy</span>
+            <span class="hb-line hb-birthday">Birthday</span>
+          </h1>
+          <p class="reveal-name">For someone truly special, <strong id="nameText">Sayang</strong> <span class="name-heart" aria-hidden="true">♥</span></p>
+
+          <div class="reveal-divider" aria-hidden="true">
+            <span></span>
+            <svg><use href="#jewel-heart"></use></svg>
+            <svg><use href="#jewel-diamond"></use></svg>
+            <svg><use href="#jewel-star"></use></svg>
+            <span></span>
+          </div>
+
+          <p class="reveal-message">
+            Wishing you a year full of laughter, good health, and dreams that come true.
+            May you always be surrounded by people who love and appreciate you.
+            Thank you for being exactly who you are.
+          </p>
+
+          <div class="reveal-actions">
+            <button class="soft-button primary" id="hugButton" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C.9 8 3.2 4.5 6.7 4.5c2 0 3.8 1.1 5.3 3 1.5-1.9 3.3-3 5.3-3 3.5 0 5.8 3.5 3.9 6.9C19 15.6 12 20 12 20Z"/></svg>
+              <span>Send a Hug</span>
+            </button>
+            <button class="soft-button ghost" id="replayButton" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+              <span>Relight Candles</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="celebrate-foot">
+        <p>Made with <span aria-hidden="true">♥</span></p>
+      </footer>
+    </section>
+  </main>
+
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+  <button class="music-button" id="musicButton" type="button" aria-label="Turn off music" aria-pressed="true" hidden>
+    <svg class="music-note" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="transition-overlay" id="transition" aria-hidden="true">
+    <span class="transition-ring"></span>
+    <svg class="transition-gem"><use href="#jewel-diamond"></use></svg>
+  </div>
+
+  <noscript>
+    <div class="noscript">Please enable JavaScript to open this surprise.</div>
+  </noscript>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
